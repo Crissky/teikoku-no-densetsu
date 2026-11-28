@@ -336,7 +336,9 @@ class World(MongoBase):
     # CITIES =================================================================
     def add_city(self, city: City) -> ReportingBase:
         if not isinstance(city, City):
-            raise TypeError(f"city precisa ser do tipo City ({type(city)}).")
+            raise TypeError(
+                f"city precisa ser do tipo City. Tipo: {type(city).__name__}."
+            )
 
         x = city.coor.x
         y = city.coor.y
@@ -395,7 +397,7 @@ class World(MongoBase):
         if not isinstance(x, int) or not isinstance(y, int):
             raise TypeError(
                 "Os parâmetros x e y precisam ser do tipo int."
-                f"x: {type(x)} | y: {type(y)}"
+                f"x: {type(x).__name__} | y: {type(y).__name__}"
             )
 
         coor = (x, y)

@@ -24,7 +24,6 @@ from repository.mongo.utils.query import Query
 from teikoku.entity.register.player import Player
 from teikoku.enum.register import PlayerAttrEnum
 
-
 logger = logging.getLogger(__name__)
 
 # CONSTANTS ==================================================================
@@ -173,5 +172,6 @@ def player_allow_private_messages(user_id: int) -> bool:
         class_name = Player.__name__
         raise TypeError(
             f"O campo de {class_name} '{allow_private_messages_field}' "
-            f"deve ser do tipo 'bool', não '{type(allow_private_messages)}'."
+            "deve ser do tipo 'bool', não "
+            f"'{type(allow_private_messages).__name__}'."
         )

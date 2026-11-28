@@ -53,7 +53,8 @@ def save_entity(
 ) -> MongoBase:
     if not isinstance(entity, entity_type):
         raise TypeError(
-            f"entity precisa ser do tipo {entity_type} ({type(entity)})."
+            f"entity precisa ser do tipo {entity_type}. "
+            f"Tipo: {type(entity).__name__}."
         )
 
     model.save(entity)
@@ -88,7 +89,8 @@ def update_entity(
         )
     if not isinstance(entity, entity_type):
         raise TypeError(
-            f"entity precisa ser do tipo {entity_type} ({type(entity)})."
+            f"entity precisa ser do tipo {entity_type}. "
+            f"Tipo: {type(entity).__name__}."
         )
 
     is_updated = False
@@ -103,8 +105,8 @@ def update_entity(
             else:
                 logger.warning(
                     f"O atributo '{attr}' não pode ser atualizado com o valor "
-                    f"do tipo {type(value)}, pois o tipo esperado é "
-                    f"{type(group_attr_type)}."
+                    f"do tipo {type(value).__name__}, pois o tipo esperado é "
+                    f"{type(group_attr_type).__name__}."
                 )
         else:
             logger.warning(

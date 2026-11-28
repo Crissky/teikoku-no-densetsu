@@ -79,7 +79,7 @@ class Model(ABC):
             raise ValueError(
                 "ID inválido. O ID Precisa ser um inteiro ou ObjectId ou "
                 "uma string com 24 caracteres que representa um ObjectId."
-                f"ID: {_id}, Tipo: {type(_id)}"
+                f"ID: {_id}, Tipo: {type(_id).__name__}"
             )
 
         return query
@@ -89,7 +89,8 @@ class Model(ABC):
 
         if not isinstance(query, (dict, Query)):
             raise ValueError(
-                f"Query precisa ser um dicionário ou Query ({type(query)})."
+                "Query precisa ser um dicionário ou Query. "
+                f"Tipo: {type(query).__name__}."
             )
         if not query:
             raise ValueError("Query esta vazia.")
@@ -184,7 +185,8 @@ class Model(ABC):
 
         if not isinstance(obj, self._class):
             raise ValueError(
-                f"Objeto inválido. Precisa ser {self._class} não {type(obj)}"
+                f"Objeto inválido. Precisa ser {self._class} não "
+                f"{type(obj).__name__}"
             )
 
         obj_dict = self._object_to_dict(obj=obj)

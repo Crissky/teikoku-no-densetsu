@@ -41,7 +41,7 @@ class ResourceArea(MongoBase):
         else:
             raise TypeError(
                 "Os atributos x e y precisam ser do tipo int."
-                f"x: {type(self.x)} | y: {type(self.y)}"
+                f"x: {type(self.x).__name__} | y: {type(self.y).__name__}"
             )
 
         # LOCATION

@@ -62,7 +62,7 @@ class QueryField:
             if not isinstance(self.value, self.value_type):
                 raise TypeError(
                     f"Valor do campo {self.field!r} precisa ser do tipo "
-                    f"{self.value_type} ({type(self.value)})."
+                    f"{self.value_type}. Tipo: {type(self.value).__name__}."
                 )
 
     def load_value(self, obj: Any):

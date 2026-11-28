@@ -660,7 +660,7 @@ def get_hours_delete_message_from_context(
     else:
         raise TypeError(
             "value precisa ser do tipo "
-            f'"bool", "int" ou "timedelta" ({type(raw_value)}). '
+            f'"bool", "int" ou "timedelta" ({type(raw_value).__name__}). '
             'Caso seja do tipo "bool", deve ser True. '
             f'Caso seja do tipo "int", deve ser maior que zero ({raw_value}).'
         )
@@ -706,8 +706,9 @@ def is_chat_group(
         chat_type = message.chat.type
     elif not isinstance(chat_type, str):
         raise TypeError(
-            f'message precisa ser do tipo "Message" ({type(message)}) ou '
-            f'chat_type precisa ser do tipo "str" ({type(chat_type)}).'
+            f'message deve ser do tipo "Message" ({type(message).__name__}) '
+            'ou chat_type precisa ser do tipo "str" '
+            f"({type(chat_type).__name__})."
         )
 
     return chat_type in CHAT_TYPE_GROUPS
