@@ -1,4 +1,5 @@
 from collections import deque
+from functools import cached_property
 import logging
 
 from abc import ABC, abstractmethod
@@ -56,11 +57,10 @@ class MongoBase(ABC):
 
     def _check_init_types(self):
         error_list = []
-        init_fields = {f.name for f in fields(self) if f.init}
         hints = {
             k: v
             for k, v in get_type_hints(type(self)).items()
-            if k in init_fields
+            if k in self.init_field_names
         }
         for attr, expected_type in hints.items():
             value = getattr(self, attr)
@@ -199,6 +199,10 @@ class MongoBase(ABC):
 
     def has_updatable_attr(self, attr: str) -> bool:
         return attr in self.UPDATABLE_ATTR_LIST
+
+    @cached_property
+    def init_field_names(self):
+        return {f.name for f in fields(self) if f.init}
 
     @property
     @abstractmethod
