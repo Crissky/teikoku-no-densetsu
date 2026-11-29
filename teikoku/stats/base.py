@@ -4,7 +4,7 @@ from typing import Any, Optional, Tuple, Type, Union
 
 from repository.mongo.base import MongoBase
 from teikoku.enum.stats import BaseStatsEnum
-from teikoku.util.enum import try_enum
+from teikoku.util._enum import try_enum
 
 
 @dataclass
