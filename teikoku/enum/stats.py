@@ -13,6 +13,17 @@ class BasicStatsEnum(BaseStatsEnum):
     SPIRIT = "spirit"
     FAITH = "faith"
 
+    @property
+    def is_modifiable_stats(self) -> bool:
+        return self in (
+            self.STRENGTH,
+            self.DEXTERITY,
+            self.VITALITY,
+            self.INTELLIGENCE,
+            self.SPIRIT,
+            self.FAITH,
+        )
+
 
 class CombatStatsEnum(BaseStatsEnum):
     HP = "hp"
