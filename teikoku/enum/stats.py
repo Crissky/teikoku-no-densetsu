@@ -4,7 +4,7 @@ from teikoku.enum.generic import GenericEnum
 class BaseStatsEnum(GenericEnum): ...
 
 
-class BasicStatsEnum(GenericEnum):
+class BasicStatsEnum(BaseStatsEnum):
     LEVEL = "level"
     STRENGTH = "strength"
     DEXTERITY = "dexterity"
@@ -14,7 +14,7 @@ class BasicStatsEnum(GenericEnum):
     FAITH = "faith"
 
 
-class CombatStatsEnum(GenericEnum):
+class CombatStatsEnum(BaseStatsEnum):
     HP = "hp"
     PHYSICAL_ATTACK = "physical_attack"
     PHYSICAL_DEFENSE = "physical_defense"
