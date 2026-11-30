@@ -1,8 +1,10 @@
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Union
+from typing import Tuple, Type, Union
 
 from repository.mongo.base import MongoBase
+from teikoku.enum.stats import BaseStatsEnum, BasicStatsEnum, CombatStatsEnum
+from teikoku.util._enum import try_enum
 
 DEFAULT_SUM_VALUE = 0
 MAX_SUM_VALUE = 9_999
@@ -37,18 +39,29 @@ class ModifierStats(MongoBase):
         for name in self.init_field_names:
             metadata = dataclass_fields[name].metadata
             value = getattr(self, name)
+            is_name_stats = self.is_name_stats(name)
             min_value = metadata.get("min")
             max_value = metadata.get("max")
+
             if (
-                isinstance(min_value, (int, float))
+                is_name_stats
+                and isinstance(min_value, (int, float))
                 and isinstance(max_value, (int, float))
-                and value < min_value
-                and value > max_value
+                and (value < min_value or value > max_value)
             ):
                 error_list.append(
                     f"{name} precisa estar entre {min_value} e {max_value}. "
-                    f"Valor: {value}."
+                    f"({name}={value})."
                 )
+            elif is_name_stats and (
+                not isinstance(min_value, (int, float))
+                or not isinstance(max_value, (int, float))
+            ):
+                error_list.append(
+                    f"{name} é um stats e possui o min ou o max não numérico. "
+                    f"(min={min_value}, max={max_value})."
+                )
+
         if error_list:
             raise ValueError("\n".join(error_list))
 
@@ -58,8 +71,26 @@ class ModifierStats(MongoBase):
         if not isinstance(name, str):
             raise TypeError(
                 "name precisa ser uma str ou um Enum. "
-                f"Tipo: {type(name).__name__}"
-            )
+
+    def is_name_stats(self, name: str) -> bool:
+        """Retorna True se name for um dos nomes das estatísticas."""
+
+        if isinstance(name, str):
+            for enum_class in self.enum_stats:
+                temp_name = try_enum(name=name, enum_class=enum_class)
+                if isinstance(temp_name, enum_class):
+                    name = temp_name
+                    break
+        else:
+            return False
+
+        return isinstance(name, self.enum_stats)
+
+    @property
+    def enum_stats(self) -> Tuple[Type[BaseStatsEnum]]:
+        return (BasicStatsEnum, CombatStatsEnum)
+
+
 @dataclass
 class SumModifierStats(ModifierStats):
     strength: int = field(
