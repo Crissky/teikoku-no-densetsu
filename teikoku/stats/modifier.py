@@ -7,9 +7,9 @@ from repository.mongo.base import MongoBase
 DEFAULT_SUM_VALUE = 0
 MAX_SUM_VALUE = 9_999
 MIN_SUM_VALUE = -9_999
-DEFAULT_MULT_VALUE = 1.0
+DEFAULT_MULT_VALUE = 0.0
 MAX_MULT_VALUE = 5.0
-MIN_MULT_VALUE = 1.0
+MIN_MULT_VALUE = 0.0
 
 
 @dataclass
