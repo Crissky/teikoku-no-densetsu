@@ -4,11 +4,15 @@ from typing import Union
 
 from repository.mongo.base import MongoBase
 
-MAX_VALUE = 999_999
-MIN_VALUE = -999_999
+DEFAULT_SUM_VALUE = 0
+MAX_SUM_VALUE = 9_999
+MIN_SUM_VALUE = -9_999
+DEFAULT_MULT_VALUE = 1.0
+MAX_MULT_VALUE = 5.0
+MIN_MULT_VALUE = 1.0
 
 
-@dataclass(frozen=True)
+@dataclass
 class ModifierStats(MongoBase):
     strength: int
     dexterity: int
@@ -23,6 +27,8 @@ class ModifierStats(MongoBase):
     magical_defense: int
     speed: int
     luck: int
+
+    UPDATABLE_ATTR_LIST = ()
 
     def __post_init__(self):
         dataclass_fields = self.__dataclass_fields__
@@ -54,38 +60,116 @@ class ModifierStats(MongoBase):
                 "name precisa ser uma str ou um Enum. "
                 f"Tipo: {type(name).__name__}"
             )
-        return getattr(self, name)
-
-
+@dataclass
 class SumModifierStats(ModifierStats):
-    strength: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    dexterity: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    vitality: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    intelligence: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    spirit: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    faith: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    hp: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    physical_attack: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    physical_defense: int = field(
-        metadata={"min": MIN_VALUE, "max": MAX_VALUE}
+    strength: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
     )
-    magical_attack: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    magical_defense: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    speed: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
-    luck: int = field(metadata={"min": MIN_VALUE, "max": MAX_VALUE})
+    dexterity: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    vitality: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    intelligence: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    spirit: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    faith: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    hp: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    physical_attack: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    physical_defense: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    magical_attack: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    magical_defense: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    speed: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
+    luck: int = field(
+        default=DEFAULT_SUM_VALUE,
+        metadata={"min": MIN_SUM_VALUE, "max": MAX_SUM_VALUE},
+    )
 
-
+    UPDATABLE_ATTR_LIST = ()
+@dataclass
 class MultplierModifierStats(ModifierStats):
-    strength: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    dexterity: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    vitality: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    intelligence: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    spirit: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    faith: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    hp: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    physical_attack: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    physical_defense: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    magical_attack: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    magical_defense: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    speed: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
-    luck: float = field(metadata={"min": 1.0, "max": MAX_VALUE})
+    strength: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    dexterity: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    vitality: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    intelligence: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    spirit: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    faith: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    hp: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    physical_attack: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    physical_defense: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    magical_attack: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    magical_defense: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    speed: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+    luck: float = field(
+        default=DEFAULT_MULT_VALUE,
+        metadata={"min": MIN_MULT_VALUE, "max": MAX_MULT_VALUE},
+    )
+
+    UPDATABLE_ATTR_LIST = ()
+
