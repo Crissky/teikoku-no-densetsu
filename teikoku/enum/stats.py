@@ -1,7 +1,12 @@
 from teikoku.enum.generic import GenericEnum
 
 
-class BaseStatsEnum(GenericEnum): ...
+class BaseStatsEnum(GenericEnum):
+    @property
+    def is_modifiable_stats(self) -> bool:
+        raise NotImplementedError(
+            "is_modifiable_stats precisa ser implementado nas subclasses."
+        )
 
 
 class BasicStatsEnum(BaseStatsEnum):
@@ -33,3 +38,15 @@ class CombatStatsEnum(BaseStatsEnum):
     MAGICAL_DEFENSE = "magical_defense"
     SPEED = "speed"
     LUCK = "luck"
+
+    @property
+    def is_modifiable_stats(self) -> bool:
+        return self in (
+            self.HP,
+            self.PHYSICAL_ATTACK,
+            self.PHYSICAL_DEFENSE,
+            self.MAGICAL_ATTACK,
+            self.MAGICAL_DEFENSE,
+            self.SPEED,
+            self.LUCK,
+        )
