@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from enum import Enum
 from typing import Tuple, Type, Union
 
@@ -147,6 +147,20 @@ class SumModifierStats(ModifierStats):
     )
 
     UPDATABLE_ATTR_LIST = ()
+
+    @property
+    def telegram_text(self) -> str:
+        text = "\n".join(
+            f"*{f.name.title()}*: {self[f.name]}"
+            for f in fields(self)
+            if self.is_name_stats(f.name)
+            and isinstance(self[f.name], int)
+            and self[f.name] != DEFAULT_SUM_VALUE
+        )
+
+        return text
+
+
 @dataclass
 class MultplierModifierStats(ModifierStats):
     strength: float = field(
@@ -203,4 +217,16 @@ class MultplierModifierStats(ModifierStats):
     )
 
     UPDATABLE_ATTR_LIST = ()
+
+    @property
+    def telegram_text(self) -> str:
+        text = "\n".join(
+            f"*{f.name.title()}*: {self[f.name]}"
+            for f in fields(self)
+            if self.is_name_stats(f.name)
+            and isinstance(self[f.name], float)
+            and self[f.name] != DEFAULT_MULT_VALUE
+        )
+
+        return text
 
