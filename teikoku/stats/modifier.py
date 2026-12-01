@@ -65,12 +65,15 @@ class ModifierStats(MongoBase):
         if error_list:
             raise ValueError("\n".join(error_list))
 
-    def __getitem__(self, name: Union[Enum, str]):
-        if isinstance(name, Enum):
-            name = name.value
-        if not isinstance(name, str):
+    def __getitem__(self, key: Union[Enum, str]):
+        if isinstance(key, Enum):
+            key = key.value
+        if not isinstance(key, str):
             raise TypeError(
                 "name precisa ser uma str ou um Enum. "
+                f"Tipo: {type(key).__name__}"
+            )
+        return getattr(self, key)
 
     def is_name_stats(self, name: str) -> bool:
         """Retorna True se name for um dos nomes das estatísticas."""
@@ -230,3 +233,26 @@ class MultplierModifierStats(ModifierStats):
 
         return text
 
+
+if __name__ == "__main__":
+    print(" START LOCAL TEST ".center(79, "="))
+
+    sms = SumModifierStats(strength=-10)
+    print("\nSUM MODIFIER STATS ".ljust(79, "="))
+    print("STRING:", sms)
+    print("REPR:", sms.__repr__())
+    print("TO_DICT:", sms.to_dict())
+    print("TELEGRAM_TEXT:", sms.telegram_text)
+    print("GET ITEM STRENGTH:", sms[BasicStatsEnum.STRENGTH])
+    print("GET ITEM PHYSICAL_ATTACK:", sms["physical_attack"])
+
+    mms = MultplierModifierStats(physical_attack=10, magical_defense=-10)
+    print("\nMULT MODIFIER STATS ".ljust(79, "="))
+    print("STRING:", mms)
+    print("REPR:", mms.__repr__())
+    print("TO_DICT:", mms.to_dict())
+    print("TELEGRAM_TEXT:", mms.telegram_text)
+    print("GET ITEM STRENGTH:", mms[BasicStatsEnum.STRENGTH])
+    print("GET ITEM PHYSICAL_ATTACK:", mms["physical_attack"])
+
+    print(" END LOCAL TEST ".center(79, "="))
