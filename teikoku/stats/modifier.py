@@ -2,8 +2,8 @@ from dataclasses import dataclass, field, fields
 from enum import Enum
 from typing import Tuple, Type, Union
 
-from repository.mongo.base import MongoBase
 from teikoku.enum.stats import BaseStatsEnum, BasicStatsEnum, CombatStatsEnum
+from teikoku.stats.generic import GenericStats
 from teikoku.util._enum import try_enum
 
 DEFAULT_SUM_VALUE = 0
@@ -15,7 +15,7 @@ MIN_MULT_VALUE = 0.0
 
 
 @dataclass
-class ModifierStats(MongoBase):
+class ModifierStats(GenericStats):
     strength: int
     dexterity: int
     vitality: int

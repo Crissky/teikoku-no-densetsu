@@ -8,7 +8,7 @@ from teikoku.util._enum import try_enum
 
 
 @dataclass
-class BaseStats(MongoBase):
+class BaseStats(GenericStats):
 
     def __getitem__(self, name: Union[BaseStatsEnum, str]) -> Any:
         name = self.get_enum_stats(name)
@@ -84,10 +84,6 @@ class BaseStats(MongoBase):
 
     @property
     def enum_stats(self) -> Tuple[Type[BaseStatsEnum]]:
-        """Retorna as classes de enums que podem ser usadas para o getitem e
-        setitem dessa objeto.
-        """
-
         return (BaseStatsEnum,)
 
     @property
