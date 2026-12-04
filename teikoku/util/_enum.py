@@ -19,7 +19,7 @@ def try_enum(name: str, enum_class: Type[Enum]) -> Optional[Enum]:
             f"{enum_class.__name__}."
         )
     if not isinstance(name, str):
-        value_type = type(name)
+        value_type_name = type(name).__name__
         raise TypeError(f"value deve ser do tipo str. Tipo: {value_type}.")
 
     try:
