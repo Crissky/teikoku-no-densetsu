@@ -1,8 +1,8 @@
 from enum import Enum
-from typing import Optional, Type
+from typing import Optional, Type, Union
 
 
-def try_enum(name: str, enum_class: Type[Enum]) -> Optional[Enum]:
+def try_enum(name: str, enum_class: Union[Enum, Type[Enum]]) -> Optional[Enum]:
     """Tenta converter um valor em um Enum. Se não conseguir, retorna None."""
 
     if isinstance(enum_class, Enum):
