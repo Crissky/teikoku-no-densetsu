@@ -37,10 +37,9 @@ class BaseStats(GenericStats):
 
         if isinstance(name, str):
             for enum_class in self.enum_stats:
-                temp_name = try_enum(name=name, enum_class=enum_class)
-                if isinstance(temp_name, enum_class):
-                    name = temp_name
-                    break
+                enum_stats = try_enum(name=name, enum_class=enum_class)
+                if isinstance(enum_stats, enum_class):
+                    return enum_stats
         else:
             raise TypeError(
                 f"name precisa ser uma uma str ou do tipo {self.enum_stats}. "
