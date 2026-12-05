@@ -2,8 +2,8 @@ from abc import abstractmethod
 from dataclasses import dataclass
 from typing import Any, Optional, Tuple, Type, Union
 
-from repository.mongo.base import MongoBase
 from teikoku.enum.stats import BaseStatsEnum
+from teikoku.stats.generic import GenericStats
 from teikoku.util._enum import try_enum
 
 
