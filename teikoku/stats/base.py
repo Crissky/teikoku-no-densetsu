@@ -10,27 +10,27 @@ from teikoku.util._enum import try_enum
 @dataclass
 class BaseStats(GenericStats):
 
-    def __getitem__(self, name: Union[BaseStatsEnum, str]) -> Any:
-        name = self.get_enum_stats(name)
-        if isinstance(name, str) and name in self.init_field_names:
-            return getattr(self, name)
-        elif isinstance(name, self.enum_stats):
-            return self._calculate_stats(self, name)
+    def __getitem__(self, key: Union[BaseStatsEnum, str]) -> Any:
+        key = self.get_enum_stats(key)
+        if isinstance(key, str) and key in self.init_field_names:
+            return getattr(self, key)
+        elif isinstance(key, self.enum_stats):
+            return self._calculate_stats(self, key)
         else:
             raise TypeError(
                 f"name precisa ser uma str ou do tipo {self.enum_stats}. "
-                f"Tipo: {type(name).__name__}"
+                f"Tipo: {type(key).__name__}"
             )
 
-    def __setitem__(self, name: Union[BaseStatsEnum, str], value):
-        name = self.get_enum_stats(name)
-        if isinstance(name, str) and name in self.init_field_names:
-            return setattr(self, name, value)
-        elif isinstance(name, self.enum_stats):
-            prefixed_name = self.get_prefixed_name(name)
+    def __setitem__(self, key: Union[BaseStatsEnum, str], value: Any):
+        key = self.get_enum_stats(key)
+        if isinstance(key, str) and key in self.init_field_names:
+            return setattr(self, key, value)
+        elif isinstance(key, self.enum_stats):
+            prefixed_name = self.get_prefixed_name(key)
             return setattr(self.entity, prefixed_name, value)
         else:
-            raise TypeError(f"{name} não é um atributo 'setável'.")
+            raise TypeError(f"A chave {key} não é um atributo 'setável'.")
 
     def get_enum_stats(self, name: str) -> Optional[BaseStatsEnum]:
         """Transforma a str em um dos BaseStatsEnum de self.enum_stats."""
