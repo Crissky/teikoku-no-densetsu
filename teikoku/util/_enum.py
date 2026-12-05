@@ -30,9 +30,9 @@ def try_enum(name: str, enum_class: Union[Enum, Type[Enum]]) -> Optional[Enum]:
 
 def try_enums(name: str, *enum_classes: Type[Enum]) -> Optional[Enum]:
     for enum_class in enum_classes:
-        enum = try_enum(name=name, enum_class=enum_class)
-        if isinstance(enum, enum_class):
-            return enum
+        enum_member = try_enum(name=name, enum_class=enum_class)
+        if isinstance(enum_member, enum_class):
+            return enum_member
 
 
 if __name__ == "__main__":
