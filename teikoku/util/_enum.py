@@ -19,8 +19,8 @@ def try_enum(name: str, enum_class: Union[Enum, Type[Enum]]) -> Optional[Enum]:
             f"{enum_class.__name__}."
         )
     if not isinstance(name, str):
-        value_type_name = type(name).__name__
-        raise TypeError(f"value deve ser do tipo str. Tipo: {value_type}.")
+        name_type_name = type(name).__name__
+        raise TypeError(f"value deve ser do tipo str. Tipo: {name_type_name}.")
 
     try:
         return enum_class(name)
