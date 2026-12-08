@@ -12,69 +12,25 @@ class BaseStats(GenericStats):
 
     def __getitem__(self, key: Union[BaseStatsEnum, str]) -> Any:
         key = self.get_enum_stats(key)
-        if isinstance(key, str) and key in self.init_field_names:
-            return getattr(self, key)
-        elif isinstance(key, self.enum_stats):
-            return self._calculate_stats(self, key)
+        if isinstance(key, self.enum_stats):
+            return self._get_stats(self, attr_enum=key)
         else:
             raise TypeError(
-                f"name precisa ser uma str ou do tipo {self.enum_stats}. "
+                f"key precisa ser uma str válida com o value ou name de "
+                f"{self.enum_stats} ou um membro desse(s) enum(s). "
                 f"Tipo: {type(key).__name__}"
             )
 
     def __setitem__(self, key: Union[BaseStatsEnum, str], value: Any):
         key = self.get_enum_stats(key)
-        if isinstance(key, str) and key in self.init_field_names:
-            return setattr(self, key, value)
-        elif isinstance(key, self.enum_stats):
-            prefixed_name = self.get_prefixed_name(key)
-            return setattr(self.entity, prefixed_name, value)
-        else:
-            raise TypeError(f"A chave {key} não é um atributo 'setável'.")
-
-    def get_enum_stats(self, name: str) -> Optional[BaseStatsEnum]:
-        """Transforma a str em um dos BaseStatsEnum de self.enum_stats."""
-
-        if isinstance(name, str):
-            for enum_class in self.enum_stats:
-                enum_stats = try_enum(name=name, enum_class=enum_class)
-                if isinstance(enum_stats, enum_class):
-                    return enum_stats
+        if isinstance(key, self.enum_stats):
+            return self._set_stats(attr_enum=key, value=value)
         else:
             raise TypeError(
-                f"name precisa ser uma uma str ou do tipo {self.enum_stats}. "
-                f"Tipo: {type(name).__name__}."
+                f"key precisa ser uma str válida com o value ou name de "
+                f"{self.enum_stats} ou um membro desse(s) enum(s). "
+                f"Tipo: {type(key).__name__}"
             )
-
-    def get_prefixed_name(self, name: Union[BaseStatsEnum, str]) -> str:
-        """Retorna o self.prefix concatenado ao value de BaseStatsEnum.
-
-        Levanta uma excessão caso o name não corresponda a algum dos membros
-        do BaseStatsEnum de self.enum_stats.
-        """
-
-        name = self.get_enum_stats(name)
-        if not isinstance(name, self.enum_stats):
-            raise TypeError(
-                f"name precisa ser do tipo {self.enum_stats} ou uma string "
-                "equivalente ao name ou values desse tipo. "
-                f"Tipo: {type(name).__name__}."
-            )
-
-        return self.prefix + name.value
-
-    @abstractmethod
-    def _calculate_stats(self, attr_name: BaseStatsEnum) -> Union[int, float]:
-        """Função que calcula as estatíticas no getitem."""
-
-    @property
-    @abstractmethod
-    def prefix(self) -> str:
-        """Prefixo usado para o getitem e setitem dos stats.
-
-        Exemplo: prefix = 'base_' e name do getitem = 'attack', o atributo que
-        será acessado é o 'base_attack'.
-        """
 
     @property
     @abstractmethod
