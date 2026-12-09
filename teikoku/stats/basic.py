@@ -19,7 +19,7 @@ class BasicStats(BaseStats):
                 f"Tipo: {type(attr_name).__name__}."
             )
         elif attr_name == BasicStatsEnum.LEVEL:
-            prefixed_name = self.get_prefixed_name(attr_name)
+            prefixed_name = self.get_prefixed_key(attr_name)
             return getattr(self.entity, prefixed_name)
         elif attr_name.is_modifiable_stats:
             ...
