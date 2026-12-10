@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 class BasicStats(BaseStats):
     _entity: "WorldEntity"
 
-    def _calculate_stats(self, attr_name: BasicStatsEnum) -> Union[int, float]:
+    def _get_stats(self, attr_name: BasicStatsEnum) -> Union[int, float]:
         if not isinstance(attr_name, self.enum_stats):
             raise TypeError(
                 f"attr_name precisa ser do tipo {self.enum_stats}. "
