@@ -49,6 +49,14 @@ class GenericStats(MongoBase):
     def _set_stats(self, attr_enum: BaseStatsEnum, value: Any):
         """Função que define as estatíticas no setitem."""
 
+    @abstractmethod
+    def __getitem__(self, key: Union[BaseStatsEnum, str]) -> Any:
+        """Retorna o valor da estatística correspondente ao key."""
+
+    @abstractmethod
+    def __setitem__(self, key: Union[BaseStatsEnum, str], value: Any):
+        """Define o valor da estatística correspondente ao key."""
+
     @property
     @abstractmethod
     def enum_stats(self) -> Tuple[Type[BaseStatsEnum]]:
