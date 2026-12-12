@@ -1,8 +1,6 @@
 from dataclasses import InitVar, field
-from typing import List
 
 from repository.mongo.base import MongoBase
-from teikoku.entity.unit.stats_modifier import StatModifier
 from teikoku.stats.modifier_list import ModifierStatsList
 
 
