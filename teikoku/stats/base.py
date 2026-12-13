@@ -1,10 +1,13 @@
 from abc import abstractmethod
 from dataclasses import dataclass
-from typing import Any, Optional, Tuple, Type, Union
+from typing import TYPE_CHECKING, Any, Optional, Tuple, Type, Union
 
 from teikoku.enum.stats import BaseStatsEnum
 from teikoku.stats.generic import GenericStats
 from teikoku.util._enum import try_enum
+
+if TYPE_CHECKING:
+    from teikoku.entity.world.world_entity import WorldEntity
 
 
 @dataclass
@@ -34,7 +37,7 @@ class BaseStats(GenericStats):
 
     @property
     @abstractmethod
-    def entity(self) -> Any:
+    def entity(self) -> "WorldEntity":
         """Entidade que contém as estatíticas base."""
 
     @property
