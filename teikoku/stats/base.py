@@ -12,6 +12,7 @@ if TYPE_CHECKING:
 
 @dataclass
 class BaseStats(GenericStats):
+    UPDATABLE_ATTR_LIST = ()
 
     def __getitem__(self, key: Union[BaseStatsEnum, str]) -> Any:
         key = self.get_enum_stats(key)

@@ -27,3 +27,5 @@ class WorldEntity(MongoBase):
     stat_modifier_list: InitVar[ModifierStatsList] = field(
         default=ModifierStatsList
     )
+
+    UPDATABLE_ATTR_LIST = ()

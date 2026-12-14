@@ -12,6 +12,8 @@ if TYPE_CHECKING:
 class BasicStats(BaseStats):
     _entity: "WorldEntity"
 
+    UPDATABLE_ATTR_LIST = ()
+
     def _get_stats(self, attr_name: BasicStatsEnum) -> Union[int, float]:
         if not isinstance(attr_name, self.enum_stats):
             raise TypeError(

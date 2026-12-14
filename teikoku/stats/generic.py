@@ -9,6 +9,7 @@ from teikoku.util._enum import try_enum
 
 @dataclass
 class GenericStats(MongoBase):
+    UPDATABLE_ATTR_LIST = ()
 
     def get_enum_stats(self, name: str) -> Optional[BaseStatsEnum]:
         """Transforma a str em um dos BaseStatsEnum de self.enum_stats."""
