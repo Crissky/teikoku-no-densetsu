@@ -31,7 +31,9 @@ class BasicStats(BaseStats):
             mult_value = sm_list.get_attr_mult(name=prefixed_name)
 
             return sum_value + (base_value * mult_value)
+
     # TODO adicionar _set_stats()
+
     @property
     def prefix(self) -> str:
         """Prefixo usado para o getitem e setitem dos stats.
