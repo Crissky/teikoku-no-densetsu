@@ -24,9 +24,14 @@ class BasicStats(BaseStats):
             prefixed_name = self.get_prefixed_key(attr_name)
             return getattr(self.entity, prefixed_name)
         elif attr_name.is_modifiable_stats:
-            ...
-            # TODO: Implementar cálculo de stats modificáveis.
+            prefixed_name = self.get_prefixed_key(attr_name)
+            sm_list = self.entity.stat_modifier_list
+            base_value = getattr(self.entity, prefixed_name)
+            sum_value = sm_list.get_attr_sum(name=prefixed_name)
+            mult_value = sm_list.get_attr_mult(name=prefixed_name)
 
+            return sum_value + (base_value * mult_value)
+    # TODO adicionar _set_stats()
     @property
     def prefix(self) -> str:
         """Prefixo usado para o getitem e setitem dos stats.
