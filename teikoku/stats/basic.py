@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Tuple, Type, Union
+from typing import TYPE_CHECKING, Tuple, Type, Union
 
 from teikoku.enum.stats import BaseStatsEnum, BasicStatsEnum
 from teikoku.stats.base import BaseStats
