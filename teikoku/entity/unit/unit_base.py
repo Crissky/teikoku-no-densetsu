@@ -1,7 +1,6 @@
 from dataclasses import InitVar, dataclass, field
 from typing import Dict, List
 
-from repository.mongo.base import MongoBase
 from teikoku.data.unit import DEFAULT_BAG_CAPACITY
 from teikoku.entity.unit.stats_modifier import StatModifier
 from teikoku.entity.utils.bag import Bag

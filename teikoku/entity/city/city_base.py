@@ -1,7 +1,6 @@
 from dataclasses import dataclass, InitVar, field
 from typing import List, Tuple
 
-from repository.mongo.base import MongoBase
 
 from teikoku.entity.city.city_stats import CityStats
 from teikoku.entity.register.player import Player
