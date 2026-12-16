@@ -45,7 +45,7 @@ class BasicStats(BaseStats):
         return "basic_"
 
     @property
-    def entity(self) -> Any:
+    def entity(self) -> "WorldEntity":
         """Entidade que contém as estatíticas base."""
 
         return self._entity
