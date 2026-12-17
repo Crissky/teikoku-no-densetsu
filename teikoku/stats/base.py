@@ -1,10 +1,9 @@
 from abc import abstractmethod
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Optional, Tuple, Type, Union
+from typing import TYPE_CHECKING, Any, Tuple, Type, Union
 
 from teikoku.enum.stats import BaseStatsEnum
 from teikoku.stats.generic import GenericStats
-from teikoku.util._enum import try_enum
 
 if TYPE_CHECKING:
     from teikoku.entity.world.world_entity import WorldEntity
