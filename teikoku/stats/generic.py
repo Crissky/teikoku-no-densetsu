@@ -1,14 +1,19 @@
 from abc import abstractmethod
 from dataclasses import dataclass
-from typing import Any, Optional, Tuple, Type, Union
+from typing import TYPE_CHECKING, Any, Optional, Tuple, Type, Union
 
 from repository.mongo.base import MongoBase
 from teikoku.enum.stats import BaseStatsEnum
 from teikoku.util._enum import try_enum
 
+if TYPE_CHECKING:
+    from teikoku.entity.world.world_entity import WorldEntity
+
 
 @dataclass
 class GenericStats(MongoBase):
+    _entity: "WorldEntity"
+
     UPDATABLE_ATTR_LIST = ()
 
     def get_enum_stats(self, name: str) -> Optional[BaseStatsEnum]:
@@ -73,3 +78,9 @@ class GenericStats(MongoBase):
         Exemplo: prefix = 'base_' e name do getitem = 'attack', o atributo que
         será acessado é o 'base_attack'.
         """
+
+    @property
+    def entity(self) -> "WorldEntity":
+        """Entidade que contém as estatíticas base."""
+
+        return self._entity

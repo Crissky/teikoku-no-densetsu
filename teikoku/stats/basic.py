@@ -1,17 +1,12 @@
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Tuple, Type, Union
+from typing import Tuple, Type, Union
 
 from teikoku.enum.stats import BaseStatsEnum, BasicStatsEnum
 from teikoku.stats.base import BaseStats
 
-if TYPE_CHECKING:
-    from teikoku.entity.world.world_entity import WorldEntity
-
 
 @dataclass
 class BasicStats(BaseStats):
-    _entity: "WorldEntity"
-
     UPDATABLE_ATTR_LIST = ()
 
     def _get_stats(self, attr_name: BasicStatsEnum) -> Union[int, float]:
@@ -43,12 +38,6 @@ class BasicStats(BaseStats):
         """
 
         return "basic_"
-
-    @property
-    def entity(self) -> "WorldEntity":
-        """Entidade que contém as estatíticas base."""
-
-        return self._entity
 
     @property
     def enum_stats(self) -> Tuple[Type[BaseStatsEnum]]:
