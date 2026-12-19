@@ -1,9 +1,10 @@
-from dataclasses import InitVar, field
+from dataclasses import InitVar, dataclass, field
 
 from repository.mongo.base import MongoBase
 from teikoku.stats.modifier_list import ModifierStatsList
 
 
+@dataclass
 class WorldEntity(MongoBase):
     name: str
     owner_id: int
