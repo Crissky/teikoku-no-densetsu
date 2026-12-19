@@ -8,25 +8,25 @@ from teikoku.stats.modifier_list import ModifierStatsList
 class WorldEntity(MongoBase):
     name: str
     owner_id: int
-    x: InitVar[int]
-    y: InitVar[int]
-    basic_level: InitVar[int]
-    basic_strength: InitVar[int]
-    basic_dexterity: InitVar[int]
-    basic_vitality: InitVar[int]
-    basic_intelligence: InitVar[int]
-    basic_spirit: InitVar[int]
-    basic_faith: InitVar[int]
-    combat_hp: InitVar[int]
-    combat_physical_attack: InitVar[int]
-    combat_physical_defense: InitVar[int]
-    combat_magical_attack: InitVar[int]
-    combat_magical_defense: InitVar[int]
-    combat_speed: InitVar[int]
-    combat_luck: InitVar[int]
-    damaged: InitVar[int]
-    stat_modifier_list: InitVar[ModifierStatsList] = field(
-        default=ModifierStatsList
+    x: int
+    y: int
+    basic_level: int
+    basic_strength: int
+    basic_dexterity: int
+    basic_vitality: int
+    basic_intelligence: int
+    basic_spirit: int
+    basic_faith: int
+    combat_hp: int
+    combat_physical_attack: int
+    combat_physical_defense: int
+    combat_magical_attack: int
+    combat_magical_defense: int
+    combat_speed: int
+    combat_luck: int
+    damaged: int
+    stat_modifier_list: ModifierStatsList = field(
+        default_factory=ModifierStatsList
     )
 
     UPDATABLE_ATTR_LIST = ()
