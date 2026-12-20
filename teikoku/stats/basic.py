@@ -4,6 +4,8 @@ from typing import Tuple, Type, Union
 from teikoku.enum.stats import BaseStatsEnum, BasicStatsEnum
 from teikoku.stats.base import BaseStats
 
+MIN_BASE_STAT_VALUE = 1
+
 
 @dataclass
 class BasicStats(BaseStats):
@@ -27,7 +29,25 @@ class BasicStats(BaseStats):
 
             return sum_value + (base_value * mult_value)
 
-    # TODO adicionar _set_stats()
+    def _set_stats(self, attr_name: BasicStatsEnum, value: int):
+        if not isinstance(attr_name, self.enum_stats):
+            raise TypeError(
+                f"attr_name precisa ser do tipo {self.enum_stats}. "
+                f"Tipo: {type(attr_name).__name__}."
+            )
+        elif not isinstance(value, int):
+            raise TypeError(
+                "O value precisa ser do tipo int. Tipo: "
+                f"{type(value).__name__}."
+            )
+        elif value < MIN_BASE_STAT_VALUE:
+            raise ValueError(
+                "O value precisa ser maior ou igual a "
+                f"{MIN_BASE_STAT_VALUE}. Valor: {value}."
+            )
+        else:
+            prefixed_name = self.get_prefixed_key(attr_name)
+            return setattr(self.entity, prefixed_name, value)
 
     @property
     def prefix(self) -> str:
