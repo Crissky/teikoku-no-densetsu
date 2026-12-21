@@ -1,4 +1,4 @@
-from dataclasses import InitVar, dataclass, field
+from dataclasses import dataclass, field
 
 from repository.mongo.base import MongoBase
 from teikoku.stats.basic import BasicStats
