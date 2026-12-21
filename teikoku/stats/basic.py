@@ -62,3 +62,24 @@ class BasicStats(BaseStats):
     @property
     def enum_stats(self) -> Tuple[Type[BaseStatsEnum]]:
         return (BasicStatsEnum,)
+
+
+if __name__ == "__main__":
+    from itertools import chain
+
+    from teikoku.enum.stats import CombatStatsEnum
+
+    print(" START LOCAL TEST ".center(79, "="))
+    entity = (
+        {
+            (
+                f"basic_{e.value}"
+                if e != BasicStatsEnum.LEVEL
+                else f"{e.value}"
+            ): (10 if e != BasicStatsEnum.LEVEL else 1)
+            for e in chain(BasicStatsEnum, CombatStatsEnum)
+        },
+    )
+    bss = BasicStats(_entity=entity)
+    print(bss)
+    print(" END LOCAL TEST ".center(79, "="))
