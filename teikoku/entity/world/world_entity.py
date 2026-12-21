@@ -61,3 +61,36 @@ class WorldEntity(MongoBase):
             f"Sorte: {self.combat_luck}\n"
         )
 
+
+if __name__ == "__main__":
+    print(" START LOCAL TEST ".center(79, "="))
+
+    we = WorldEntity(
+        name="Teste",
+        owner_id=1,
+        x=0,
+        y=0,
+        basic_level=1,
+        basic_strength=1,
+        basic_dexterity=1,
+        basic_vitality=1,
+        basic_intelligence=1,
+        basic_spirit=1,
+        basic_faith=1,
+        combat_hp=100,
+        combat_physical_attack=10,
+        combat_physical_defense=10,
+        combat_magical_attack=10,
+        combat_magical_defense=10,
+        combat_speed=10,
+        combat_luck=10,
+        damaged=0,
+    )
+
+    print("\nWORLDENTITY.TO_DICT")
+    print(we.to_dict())
+
+    print("\nWE.TELEGRAM_TEXT")
+    print(we.telegram_text)
+
+    print(" END LOCAL TEST ".center(79, "="))
