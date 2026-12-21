@@ -36,11 +36,6 @@ class BaseStats(GenericStats):
             )
 
     @property
-    @abstractmethod
-    def entity(self) -> "WorldEntity":
-        """Entidade que contém as estatíticas base."""
-
-    @property
     def enum_stats(self) -> Tuple[Type[BaseStatsEnum]]:
         return (BaseStatsEnum,)
 
