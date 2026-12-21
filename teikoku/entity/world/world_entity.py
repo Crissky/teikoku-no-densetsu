@@ -38,3 +38,26 @@ class WorldEntity(MongoBase):
         # self.combat_stats = CombatStats(_entity=self)
 
         super().__post_init__()
+
+    @property
+    def telegram_text(self):
+        return (
+            f"Nome: {self.name}\n"
+            f"ID do Imperador: {self.owner_id}\n"
+            f"Coor: ({self.x}, {self.y})\n"
+            f"Nível: {self.basic_level}\n"
+            f"Força: {self.basic_strength}\n"
+            f"Destreza: {self.basic_dexterity}\n"
+            f"Vitalidade: {self.basic_vitality}\n"
+            f"Inteligência: {self.basic_intelligence}\n"
+            f"Espírito: {self.basic_spirit}\n"
+            f"Fé: {self.basic_faith}\n"
+            f"HP: {self.combat_hp}\n"
+            f"Ataque Físico: {self.combat_physical_attack}\n"
+            f"Defesa Física: {self.combat_physical_defense}\n"
+            f"Ataque Mágico: {self.combat_magical_attack}\n"
+            f"Defesa Mágica: {self.combat_magical_defense}\n"
+            f"Velocidade: {self.combat_speed}\n"
+            f"Sorte: {self.combat_luck}\n"
+        )
+
