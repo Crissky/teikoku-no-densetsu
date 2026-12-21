@@ -1,6 +1,8 @@
 from dataclasses import InitVar, dataclass, field
 
 from repository.mongo.base import MongoBase
+from teikoku.stats.basic import BasicStats
+from teikoku.stats.combat import CombatStats
 from teikoku.stats.modifier_list import ModifierStatsList
 
 
@@ -30,3 +32,9 @@ class WorldEntity(MongoBase):
     )
 
     UPDATABLE_ATTR_LIST = ()
+
+    def __post_init__(self):
+        self.basic_stats = BasicStats(_entity=self)
+        # self.combat_stats = CombatStats(_entity=self)
+
+        super().__post_init__()
