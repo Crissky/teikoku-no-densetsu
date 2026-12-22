@@ -77,7 +77,9 @@ class MongoBase(ABC):
         args = get_args(expected_type)
 
         if origin is None:
-            if not isinstance(value, expected_type):
+            if expected_type is Any:
+                pass
+            elif not isinstance(value, expected_type):
                 error = self._get_msg_error(attr, expected_type, value)
                 error_list.append(error)
 
