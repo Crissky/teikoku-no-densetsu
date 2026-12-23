@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 
-from teikoku.stats.base import BaseStats
+from teikoku.stats.generic import GenericStats
 
 
 @dataclass
-class CombatStats(BaseStats):
+class CombatStats(GenericStats):
     UPDATABLE_ATTR_LIST = ()

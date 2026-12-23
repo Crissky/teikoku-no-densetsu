@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from typing import List, Union
 
 from repository.mongo.base import MongoBase
-from teikoku.enum.stats import BaseStatsEnum
+from teikoku.enum.stats import GenericStatsEnum
 from teikoku.stats.modifier import (
     DEFAULT_MULT_VALUE,
     DEFAULT_SUM_VALUE,
@@ -31,7 +31,7 @@ class ModifierStatsList(MongoBase):
                 f"Tipo: {type(modifier).__name__}"
             )
 
-    def get_attr_sum(self, name: Union[BaseStatsEnum, str]) -> int:
+    def get_attr_sum(self, name: Union[GenericStatsEnum, str]) -> int:
         sum_modifier = DEFAULT_SUM_VALUE
         for modifier in self._list:
             if isinstance(modifier, SumModifierStats):
@@ -39,7 +39,7 @@ class ModifierStatsList(MongoBase):
 
         return max(min(sum_modifier, MAX_SUM_VALUE), MIN_SUM_VALUE)
 
-    def get_attr_mult(self, name: Union[BaseStatsEnum, str]) -> float:
+    def get_attr_mult(self, name: Union[GenericStatsEnum, str]) -> float:
         mult_modifier = DEFAULT_MULT_VALUE
         for modifier in self._list:
             if isinstance(modifier, MultplierModifierStats):

@@ -2,7 +2,7 @@ from dataclasses import dataclass, field, fields
 from enum import Enum
 from typing import Tuple, Type, Union
 
-from teikoku.enum.stats import BaseStatsEnum, BasicStatsEnum, CombatStatsEnum
+from teikoku.enum.stats import GenericStatsEnum, BasicStatsEnum, CombatStatsEnum
 from teikoku.stats.generic import GenericStats
 from teikoku.util._enum import try_enum
 
@@ -90,7 +90,7 @@ class ModifierStats(GenericStats):
         return isinstance(name, self.enum_stats)
 
     @property
-    def enum_stats(self) -> Tuple[Type[BaseStatsEnum]]:
+    def enum_stats(self) -> Tuple[Type[GenericStatsEnum]]:
         return (BasicStatsEnum, CombatStatsEnum)
 
 

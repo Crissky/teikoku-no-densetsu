@@ -1,14 +1,14 @@
 from dataclasses import dataclass
 from typing import Tuple, Type, Union
 
-from teikoku.enum.stats import BaseStatsEnum, BasicStatsEnum
-from teikoku.stats.base import BaseStats
+from teikoku.enum.stats import GenericStatsEnum, BasicStatsEnum
+from teikoku.stats.generic import GenericStats
 
 MIN_BASE_STAT_VALUE = 1
 
 
 @dataclass
-class BasicStats(BaseStats):
+class BasicStats(GenericStats):
     UPDATABLE_ATTR_LIST = ()
 
     def _get_stats(self, attr_name: BasicStatsEnum) -> Union[int, float]:
@@ -60,7 +60,7 @@ class BasicStats(BaseStats):
         return "basic_"
 
     @property
-    def enum_stats(self) -> Tuple[Type[BaseStatsEnum]]:
+    def enum_stats(self) -> Tuple[Type[GenericStatsEnum]]:
         return (BasicStatsEnum,)
 
 

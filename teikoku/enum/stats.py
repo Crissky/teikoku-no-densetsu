@@ -1,7 +1,7 @@
 from teikoku.enum.generic import GenericEnum
 
 
-class BaseStatsEnum(GenericEnum):
+class GenericStatsEnum(GenericEnum):
     @property
     def is_modifiable_stats(self) -> bool:
         raise NotImplementedError(
@@ -9,7 +9,7 @@ class BaseStatsEnum(GenericEnum):
         )
 
 
-class BasicStatsEnum(BaseStatsEnum):
+class BasicStatsEnum(GenericStatsEnum):
     LEVEL = "level"
     STRENGTH = "strength"
     DEXTERITY = "dexterity"
@@ -30,7 +30,7 @@ class BasicStatsEnum(BaseStatsEnum):
         )
 
 
-class CombatStatsEnum(BaseStatsEnum):
+class CombatStatsEnum(GenericStatsEnum):
     HP = "hp"
     PHYSICAL_ATTACK = "physical_attack"
     PHYSICAL_DEFENSE = "physical_defense"
