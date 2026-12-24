@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 @dataclass
 class GenericStats(MongoBase):
-    _entity: "WorldEntity"
+    _entity: Any
 
     UPDATABLE_ATTR_LIST = ()
 
