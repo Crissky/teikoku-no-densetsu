@@ -19,7 +19,7 @@ class GenericStats(MongoBase):
     def __getitem__(self, key: Union[GenericStatsEnum, str]) -> Any:
         key = self.get_enum_stats(key)
         if isinstance(key, self.enum_stats):
-            return self._get_stats(self, attr_enum=key)
+            return self._get_stats(attr_enum=key)
         else:
             raise TypeError(
                 f"key precisa ser uma str válida com o value ou name de "
